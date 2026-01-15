@@ -1,0 +1,14 @@
+/* App.css */
+.app {
+  text-align: center;
+  padding: 40px;
+  background: #f6f8fc;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.card-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}

@@ -1,0 +1,360 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 3D Card Animation */
+@keyframes card3DWave {
+  0% {
+    transform: rotateY(-5deg);
+  }
+  50% {
+    transform: rotateY(5deg);
+  }
+  100% {
+    transform: rotateY(-5deg);
+  }
+}
+
+@keyframes shineEffect {
+  0% {
+    left: -75%;
+  }
+  100% {
+    left: 125%;
+  }
+}
+
+/* Product Card */
+.product-card {
+  width: 280px;
+  background: #ffffff;
+  border-radius: 20px;
+  text-align: center;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border: 2px solid transparent;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: card3DWave 4s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.product-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  transform: skewX(-20deg);
+  animation: shineEffect 3s infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.product-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.product-title,
+.product-brand,
+.stars,
+.price,
+.button-group {
+  position: relative;
+  z-index: 2;
+}
+
+.product-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 10px 0 4px;
+}
+
+.product-brand {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.stars {
+  font-size: 16px;
+  color: #ffbb00;
+  margin-bottom: 10px;
+}
+
+.price {
+  color: #444;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.view-btn,
+.add-cart-btn {
+  flex: 1;
+  margin: 4px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.view-btn {
+  background: #ffc107;
+  color: white;
+  font-size: 13px;
+}
+
+.add-cart-btn {
+  background: linear-gradient(to right, #ff4fa5, #a300ff);
+  color: #fff;
+}
+
+/* Reviews */
+.reviews {
+  margin-top: 14px;
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.review-box {
+  margin-bottom: 12px;
+  border-bottom: 1px dashed #ccc;
+  padding-bottom: 10px;
+}
+
+.review-stars {
+  color: #ffc107;
+  font-size: 15px;
+}
+
+.review-comment {
+  font-style: italic;
+  margin: 6px 0;
+}
+
+.reviewer-name {
+  font-size: 13px;
+  color: #666;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: linear-gradient(to right, #a300ff, #3a0559);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.search-box,
+.category-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+}
+
+.search-box {
+  width: 200px;
+}
+
+.category-select {
+  margin-left: 10px;
+}
+
+.dark-mode-toggle {
+  margin-left: auto;
+  color: white;
+  font-size: 30px;
+  background-color: transparent;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.cart-icon {
+  font-size: 18px;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+/* Layout */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 30px;
+  gap: 20px;
+}
+
+/* Dark Mode */
+.dark-mode {
+  background-color: #121212;
+  color: white;
+}
+
+.dark-mode .product-card {
+  background: #1e1e1e;
+  color: white;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .reviews {
+  background: #2a2a2a;
+}
+
+.dark-mode .navbar {
+  background: #333;
+}
+
+.dark-mode .search-box,
+.dark-mode .category-select {
+  background: #444;
+  color: white;
+}
+
+.dark-mode .add-cart-btn {
+  background: #03dac5;
+}
+
+.dark-mode .view-btn {
+  background: #ffd54f;
+  color: #000;
+}
+
+/* Review Popup */
+.review-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.review-popup {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  width: 400px;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.close-review-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Flip Card */
+.flip-card {
+  background-color: transparent;
+  width: 280px;
+  height: 400px;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.flip-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.flip-card-front {
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  z-index: 1;
+}
+
+.flip-card-back .close-review-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
